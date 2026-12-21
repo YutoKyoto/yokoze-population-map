@@ -44,7 +44,7 @@
     chome: "2020年国勢調査の町丁・字等。横瀬町は「大字横瀬」「大字芦ケ久保」の2地区で、流域にかかる秩父市の8地区も入れています。",
     mesh: "250m四方のマス目。町丁・字が2地区しかない横瀬町の中の違いを見るために、同じ統計地理情報システムの250mメッシュを使っています。",
   };
-  let current = "pop";
+  let current = "pop"; const hadHash = !!location.hash; // 最初から URL に地図の位置があったか
   let unit = new URLSearchParams(location.search).get("unit") === "mesh" ? "mesh" : "chome";
   const scale = () => (unit === "chome" ? IND_CHOME[current] : IND[current]);
 
@@ -187,7 +187,7 @@
     // 流域の範囲にズーム
     const bb = new maplibregl.LngLatBounds();
     holes.forEach((ring) => ring.forEach((c) => bb.extend(c)));
-    if (!location.hash) map.fitBounds(bb, { padding: 30, duration: 0 });
+    if (!hadHash) map.fitBounds(bb, { padding: 30, duration: 0 });
 
     renderStats(summary);
     renderChart(summary);
