@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>横瀬川流域 人口マップ 2020 | YOKOZE Atlas</title>
+  <meta name="description" content="e-Stat（2020年国勢調査）の250mメッシュ人口と町丁・字等の人口で、埼玉県横瀬町を流れる横瀬川の流域に、誰がどこに住んでいるかを見る地図。">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside id="panel">
+    <header>
+      <p class="eyebrow">YOKOZE Atlas 2026 ／ MORIGAWA 流域 Maps</p>
+      <h1>横瀬川流域に、<br>だれが住んでいる？</h1>
+      <p class="lead">2020年国勢調査の町丁・字別人口と250mメッシュ人口で、流域の中の暮らしの分布を見ます。</p>
+    </header>
+
+    <section class="stats" id="stats" aria-label="流域の数字">
+      <div><span class="num" id="s-pop">–</span><span class="unit">人</span><span class="cap">流域の人口</span></div>
+      <div><span class="num" id="s-aging">–</span><span class="unit">%</span><span class="cap">高齢化率</span></div>
+      <div><span class="num" id="s-area">–</span><span class="unit">km²</span><span class="cap">流域の面積</span></div>
+    </section>
+
+    <section>
+      <h2>地図の単位</h2>
+      <div class="seg seg2" role="radiogroup" aria-label="集計の単位">
+        <button role="radio" aria-checked="true" data-unit="chome">町丁・字</button>
+        <button role="radio" aria-checked="false" data-unit="mesh">250mメッシュ</button>
+      </div>
+      <p class="note" id="unit-note"></p>
+      <h2 style="margin-top:14px">地図の色</h2>
+      <div class="seg seg-ind" role="radiogroup" aria-label="表示する指標">
+        <button role="radio" aria-checked="true" data-ind="pop">人口</button>
+        <button role="radio" aria-checked="false" data-ind="aging_rate">高齢化率</button>
+        <button role="radio" aria-checked="false" data-ind="child_rate">子どもの割合</button>
+      </div>
+      <div id="legend" class="legend"></div>
+      <p class="note" id="legend-note"></p>
+    </section>
+
+    <section>
+      <h2>合流点からの距離で見ると</h2>
+      <p class="small">荒川との合流点（流域の北端）からの直線距離ごとの、流域内の人口と高齢化率</p>
+      <div id="chart" class="chart" role="img" aria-label="合流点からの距離ごとの人口と高齢化率"></div>
+      <p class="note" id="chart-note"></p>
+    </section>
+
+    <section>
+      <h2>重ねる</h2>
+      <label class="toggle"><input type="checkbox" id="t-ws" checked> 横瀬川流域</label>
+      <label class="toggle"><input type="checkbox" id="t-chome" checked> 町丁・字等の境界（2020）</label>
+      <label class="toggle"><input type="checkbox" id="t-outside"> 流域の外のメッシュも表示</label>
+      <label class="toggle"><input type="checkbox" id="t-hill" checked> 陰影起伏図</label>
+    </section>
+
+    <footer>
+      <p><strong>出典</strong>：「政府統計の総合窓口(e-Stat)」統計地理情報システム 令和2年国勢調査（250mメッシュ・小地域）を加工して作成。流域ポリゴン：<a href="https://github.com/furuhashilab/YOKOZEatlas2026">YOKOZE Atlas 2026</a>（国土数値情報 流域界）。背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>。</p>
+      <p>ライセンス：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></p>
+      <p>ダウンロード：250mメッシュ
+        <a href="data/processed/YOKOZEatlas2026_morigawa_population250mMesh2020_v0.1.0_YW.geojson">GeoJSON</a> ・
+        <a href="data/processed/YOKOZEatlas2026_morigawa_population250mMesh2020_v0.1.0_YW.fgb">FlatGeobuf</a> ・
+        <a href="data/processed/YOKOZEatlas2026_morigawa_population250mMesh2020_v0.1.0_YW.pmtiles">PMTiles</a>
+        ／ 町丁・字
+        <a href="data/processed/YOKOZEatlas2026_morigawa_chomeAzaPopulation2020_v0.1.0_YW.geojson">GeoJSON</a> ・
+        <a href="data/processed/YOKOZEatlas2026_morigawa_chomeAzaPopulation2020_v0.1.0_YW.fgb">FlatGeobuf</a></p>
+    </footer>
+  </aside>
+
+  <main id="map" aria-label="地図"></main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
