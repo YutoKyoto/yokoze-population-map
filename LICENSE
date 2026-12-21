@@ -1,0 +1,16 @@
+横瀬川流域 人口マップ 2020
+Copyright (c) 2026 Yuto Watanabe
+
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+このリポジトリのデータとコードは、クリエイティブ・コモンズ 表示 4.0 国際 ライセンス（CC BY 4.0）で提供します。
+
+  License deed:  https://creativecommons.org/licenses/by/4.0/deed.ja
+  Legal code:    https://creativecommons.org/licenses/by/4.0/legalcode.ja
+
+出典の表示：
+  「政府統計の総合窓口(e-Stat)」令和2年国勢調査（250mメッシュ・小地域）を加工して作成
+  流域ポリゴン：YOKOZE Atlas 2026（https://github.com/furuhashilab/YOKOZEatlas2026、CC0、元データは国土数値情報）
+
+Third-party libraries loaded from CDN (not included in this repository):
+  MapLibre GL JS (BSD-3-Clause), PMTiles (BSD-3-Clause)
+Background tiles: 地理院タイル (国土地理院), not included in this repository.
