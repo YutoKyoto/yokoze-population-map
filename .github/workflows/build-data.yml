@@ -1,0 +1,55 @@
+name: build-data
+
+# e-Stat から RAW データを取り、scripts/build_data.py で変換データを作って、リポジトリに保存する
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/build-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download RAW data (e-Stat / YOKOZE Atlas)
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/estat data/raw/morigawa
+          B="https://www.e-stat.go.jp/gis/statmap-search/data"
+          get() { curl -fsSL --retry 3 -A "Mozilla/5.0" -o "data/raw/estat/$1" "$2"; unzip -tq "data/raw/estat/$1"; }
+          get tblT001081C11.zip "$B?statsId=T001081&code=11&downloadType=2"
+          get tblT001082C11.zip "$B?statsId=T001082&code=11&downloadType=2"
+          get tblT001102Q11.zip "$B?statsId=T001102&code=11&downloadType=2"
+          get A002005212020DDSWC11361.zip "$B?dlserveyId=A002005212020&code=11361&coordSys=1&format=shape&downloadType=5&datum=2000"
+          get A002005212020DDSWC11207.zip "$B?dlserveyId=A002005212020&code=11207&coordSys=1&format=shape&downloadType=5&datum=2000"
+          curl -fsSL -o data/raw/morigawa/YOKOZEriverWatershed.geojson \
+            "https://raw.githubusercontent.com/furuhashilab/YOKOZEatlas2026/fa41c7803ca8c72c7f7dbe2ea220b131d0ceada3/data/morigawa/watershed/YOKOZEriverWatershed.geojson"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q tippecanoe
+          tippecanoe --version
+          pip install geopandas pyogrio shapely pandas
+
+      - name: Build data
+        run: python scripts/build_data.py
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: e-Stat の RAW データを取得し、変換データを作成"
+          git push
